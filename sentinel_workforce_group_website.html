@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel Workforce Group — People. Strategy. Intelligence.</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy:      #1C2A39;
+  --navy-deep: #141F2B;
+  --steel:     #5A6773;
+  --gold:      #C9A14A;
+  --gold-lt:   #DFB96A;
+  --white:     #FFFFFF;
+  --offwhite:  #F7F8F9;
+  --lightgray: #F0F2F4;
+  --midgray:   #DEE2E6;
+  --text:      #2C3A47;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+/* ── TYPOGRAPHY ───────────────────────────── */
+h1, h2, h3 { font-family: 'Libre Baskerville', serif; color: var(--navy); line-height: 1.2; }
+p { line-height: 1.75; color: var(--steel); }
+
+/* ── NAVIGATION ───────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--midgray);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 24px rgba(28,42,57,0.10); }
+
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 40px;
+  height: 76px; display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo { display: flex; align-items: center; gap: 13px; cursor: pointer; text-decoration: none; }
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+.nav-logo-primary {
+  font-family: 'Libre Baskerville', serif; font-size: 17px;
+  font-weight: 700; color: var(--navy); letter-spacing: 0.2px;
+}
+.nav-logo-sub {
+  font-size: 9px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--gold); margin-top: 1px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--steel);
+  text-decoration: none; letter-spacing: 0.4px; transition: color 0.2s; cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--navy); }
+.nav-links a.active { font-weight: 600; }
+
+.nav-cta {
+  background: var(--navy) !important; color: var(--white) !important;
+  padding: 10px 22px; border-radius: 2px; font-size: 12px !important;
+  font-weight: 700 !important; letter-spacing: 1.2px; text-transform: uppercase;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+/* ── PAGES ────────────────────────────────── */
+.page { display: none; padding-top: 76px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── SHARED COMPONENTS ────────────────────── */
+.gold-rule { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.gold-rule-line { width: 36px; height: 2px; background: var(--gold); flex-shrink: 0; }
+
+.section-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+}
+.section-title { font-size: clamp(28px, 3.5vw, 42px); margin-bottom: 16px; }
+.section-lead { font-size: 16px; color: var(--steel); max-width: 600px; line-height: 1.85; margin-bottom: 52px; }
+
+.btn-primary {
+  background: var(--gold); color: var(--navy); padding: 14px 32px;
+  border: none; border-radius: 2px; font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s; display: inline-block; text-decoration: none;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,161,74,0.3); }
+
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,0.75); padding: 14px 32px;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 2px;
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-dark {
+  background: var(--navy); color: var(--white); padding: 14px 36px;
+  border: none; border-radius: 2px; font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-dark:hover { background: var(--navy-deep); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(28,42,57,0.25); }
+
+/* ── SHARED FOOTER ────────────────────────── */
+footer {
+  background: var(--navy-deep); padding: 64px 40px 32px;
+  border-top: 1px solid rgba(201,161,74,0.15);
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px; padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand-name {
+  font-family: 'Libre Baskerville', serif; font-size: 18px;
+  color: var(--white); font-weight: 700; margin-bottom: 2px; margin-top: 12px;
+}
+.footer-brand-sub {
+  font-size: 10px; letter-spacing: 2px; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.footer-desc { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.8; }
+.footer-col-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 13px; color: rgba(255,255,255,0.42);
+  text-decoration: none; transition: color 0.2s; cursor: pointer;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-copy { font-size: 11.5px; color: rgba(255,255,255,0.22); }
+.footer-division { font-size: 11px; color: rgba(201,161,74,0.45); font-style: italic; font-family: 'Cormorant Garamond', serif; }
+
+/* ══════════════════════════════════════════ */
+/* HOME PAGE                                  */
+/* ══════════════════════════════════════════ */
+
+/* HERO */
+.hero {
+  background: var(--navy-deep); min-height: calc(100vh - 76px);
+  display: flex; align-items: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,161,74,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,161,74,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hero::after {
+  content: ''; position: absolute; top: -15%; right: -8%;
+  width: 750px; height: 750px;
+  background: radial-gradient(circle, rgba(201,161,74,0.07) 0%, transparent 65%);
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 80px 40px;
+  display: grid; grid-template-columns: 1fr 400px; gap: 80px;
+  align-items: center; position: relative; z-index: 1;
+}
+
+.hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; animation: fadeUp 0.8s ease both; }
+.hero-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+.hero-eyebrow span { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+.hero h1 { font-size: clamp(38px, 5vw, 60px); color: var(--white); line-height: 1.1; margin-bottom: 18px; animation: fadeUp 0.8s 0.1s ease both; }
+.hero h1 em { font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.08em; color: var(--gold-lt); font-weight: 600; }
+
+.hero-sub { font-size: 17px; color: rgba(255,255,255,0.55); margin-bottom: 44px; max-width: 520px; line-height: 1.85; animation: fadeUp 0.8s 0.2s ease both; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+
+.hero-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(201,161,74,0.2);
+  border-radius: 3px; padding: 36px 32px; animation: fadeUp 0.8s 0.4s ease both;
+}
+.hero-card-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 24px; padding-bottom: 16px;
+  border-bottom: 1px solid rgba(201,161,74,0.15);
+}
+.hero-stat { margin-bottom: 24px; }
+.hero-stat:last-child { margin-bottom: 0; }
+.hero-stat-num { font-family: 'Libre Baskerville', serif; font-size: 34px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 5px; }
+.hero-stat-num sup { font-size: 18px; color: var(--gold); }
+.hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.42); line-height: 1.55; }
+.hero-divider { width: 100%; height: 1px; background: rgba(201,161,74,0.1); margin: 20px 0; }
+
+/* TRUST BAR */
+.trust-bar { background: var(--offwhite); border-bottom: 1px solid var(--midgray); padding: 18px 40px; }
+.trust-bar-inner {
+  max-width: 1200px; margin: 0 auto; display: flex;
+  align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; color: var(--steel); letter-spacing: 0.3px; }
+.trust-item svg { color: var(--gold); flex-shrink: 0; }
+.trust-sep { width: 1px; height: 18px; background: var(--midgray); }
+
+/* DIVISION INTRO BAND */
+.division-band { background: var(--white); padding: 88px 40px 0; }
+.division-band-inner { max-width: 1200px; margin: 0 auto; }
+
+/* DIVISION CARD */
+.division-card {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--midgray); margin-bottom: 2px; overflow: hidden;
+}
+.division-card-content { padding: 52px 48px; }
+.division-card-aside { background: var(--navy); padding: 52px 44px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.div-tag { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.div-title { font-family: 'Libre Baskerville', serif; font-size: 26px; color: var(--navy); margin-bottom: 14px; line-height: 1.25; }
+.div-body { font-size: 14.5px; color: var(--steel); line-height: 1.85; margin-bottom: 28px; }
+
+.div-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 32px; }
+.div-features li { display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; color: var(--text); }
+.div-features li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 8px; }
+
+.div-aside-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(201,161,74,0.65); margin-bottom: 20px; }
+.div-aside-stat { margin-bottom: 24px; }
+.div-aside-stat-num { font-family: 'Libre Baskerville', serif; font-size: 38px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 5px; }
+.div-aside-stat-num sup { font-size: 20px; color: var(--gold); }
+.div-aside-stat-label { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.55; }
+.div-aside-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.07); margin: 18px 0; }
+.div-aside-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+/* INTRO SPLIT */
+.intro-split { background: var(--navy); padding: 96px 40px; }
+.intro-split-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.intro-quote-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 2.5vw, 31px); color: var(--white); line-height: 1.6; font-weight: 400; }
+.intro-quote-text em { color: var(--gold-lt); font-style: normal; font-weight: 600; }
+.intro-attr { margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: rgba(201,161,74,0.55); }
+.intro-right p { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.88; margin-bottom: 18px; }
+
+/* WHAT GRID */
+.what-section { padding: 88px 40px 0; background: var(--offwhite); }
+.what-section-inner { max-width: 1200px; margin: 0 auto; }
+.what-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 0; }
+.what-card {
+  background: var(--white); padding: 40px 32px; position: relative;
+  transition: background 0.25s; border-top: 3px solid transparent;
+}
+.what-card:hover { background: var(--navy); border-top-color: var(--gold); }
+.what-card:hover .what-title { color: var(--white); }
+.what-card:hover .what-body { color: rgba(255,255,255,0.5); }
+.what-card:hover .what-num { color: rgba(201,161,74,0.08); }
+.what-card:hover .what-icon { border-color: rgba(201,161,74,0.25); background: rgba(201,161,74,0.08); }
+.what-card:hover .what-icon svg { color: var(--gold); }
+
+.what-num { font-family: 'Libre Baskerville', serif; font-size: 52px; font-weight: 700; color: rgba(28,42,57,0.06); position: absolute; top: 16px; right: 22px; line-height: 1; transition: color 0.25s; user-select: none; }
+.what-icon { width: 46px; height: 46px; border: 1px solid var(--midgray); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: all 0.25s; background: var(--offwhite); }
+.what-icon svg { color: var(--navy); transition: color 0.25s; }
+.what-title { font-family: 'Libre Baskerville', serif; font-size: 17px; color: var(--navy); margin-bottom: 10px; transition: color 0.25s; }
+.what-body { font-size: 13.5px; color: var(--steel); line-height: 1.75; transition: color 0.25s; }
+
+/* SERVICES PREVIEW STRIP */
+.services-strip { padding: 88px 40px; background: var(--offwhite); }
+.services-strip-inner { max-width: 1200px; margin: 0 auto; }
+.sp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; }
+.sp-card { background: var(--white); padding: 36px 32px; border-left: 3px solid transparent; transition: border-color 0.2s; }
+.sp-card:hover { border-left-color: var(--gold); }
+.sp-tag { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 9px; }
+.sp-title { font-family: 'Libre Baskerville', serif; font-size: 17px; color: var(--navy); margin-bottom: 9px; }
+.sp-body { font-size: 13.5px; color: var(--steel); line-height: 1.72; }
+
+/* CTA STRIP */
+.cta-strip { background: var(--gold); padding: 64px 40px; text-align: center; }
+.cta-strip h2 { font-size: clamp(22px, 3vw, 34px); color: var(--navy); margin-bottom: 10px; }
+.cta-strip p { font-size: 15px; color: rgba(28,42,57,0.62); margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+
+/* ══════════════════════════════════════════ */
+/* ADVISORY PAGE                              */
+/* ══════════════════════════════════════════ */
+.page-hero {
+  background: var(--navy); padding: 80px 40px; position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,161,74,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,161,74,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.page-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.page-hero h1 { font-size: clamp(30px, 4vw, 50px); color: var(--white); margin-bottom: 14px; }
+.page-hero p { font-size: 16px; color: rgba(255,255,255,0.52); max-width: 580px; line-height: 1.85; }
+.page-hero-division { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,161,74,0.12); border: 1px solid rgba(201,161,74,0.25); border-radius: 2px; padding: 6px 14px; margin-bottom: 20px; }
+.page-hero-division span { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+/* Services list */
+.services-list { padding: 80px 40px; background: var(--white); }
+.services-list-inner { max-width: 1200px; margin: 0 auto; }
+.service-block { display: grid; grid-template-columns: 260px 1fr; gap: 56px; padding: 52px 0; border-bottom: 1px solid var(--lightgray); align-items: start; }
+.service-block:first-child { padding-top: 0; }
+.service-block:last-child { border-bottom: none; }
+.service-num { font-family: 'Cormorant Garamond', serif; font-size: 68px; font-weight: 600; color: rgba(28,42,57,0.06); line-height: 1; margin-bottom: -6px; }
+.service-category { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+.service-name { font-family: 'Libre Baskerville', serif; font-size: 21px; color: var(--navy); line-height: 1.3; }
+.service-desc { font-size: 15px; color: var(--steel); line-height: 1.85; margin-bottom: 22px; }
+.service-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.service-bullets li { display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; color: var(--text); line-height: 1.6; }
+.service-bullets li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 7px; }
+.pricing-note { display: inline-block; margin-top: 20px; background: var(--offwhite); border-left: 3px solid var(--gold); padding: 11px 18px; font-size: 13px; color: var(--steel); }
+.pricing-note strong { color: var(--navy); }
+
+/* ══════════════════════════════════════════ */
+/* ABOUT PAGE                                 */
+/* ══════════════════════════════════════════ */
+.about-hero {
+  background: var(--navy-deep); padding: 96px 40px; position: relative; overflow: hidden;
+}
+.about-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,161,74,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,161,74,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.about-hero::after {
+  content: ''; position: absolute; bottom: -80px; left: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,161,74,0.06) 0%, transparent 65%);
+}
+.about-hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 340px; gap: 72px;
+  align-items: start; position: relative; z-index: 1;
+}
+.about-hero h1 { font-size: clamp(30px, 4vw, 50px); color: var(--white); margin-bottom: 6px; }
+.about-founder-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--gold-lt); margin-bottom: 28px; font-weight: 400; }
+.about-hero p { font-size: 15.5px; color: rgba(255,255,255,0.56); line-height: 1.9; margin-bottom: 16px; }
+
+.cred-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,161,74,0.2); border-radius: 3px; padding: 30px 26px; }
+.cred-header { font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(201,161,74,0.15); }
+.cred-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+.cred-item:last-child { margin-bottom: 0; }
+.cred-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.cred-title { font-family: 'Libre Baskerville', serif; font-size: 13.5px; color: var(--white); font-weight: 700; margin-bottom: 2px; }
+.cred-sub { font-size: 11px; color: rgba(255,255,255,0.38); line-height: 1.5; }
+
+.about-body { background: var(--offwhite); padding: 88px 40px; }
+.about-body-inner { max-width: 1200px; margin: 0 auto; }
+.expertise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 48px; }
+.exp-card { background: var(--white); padding: 32px 28px; border-top: 3px solid transparent; transition: border-color 0.2s; }
+.exp-card:hover { border-top-color: var(--gold); }
+.exp-icon { width: 42px; height: 42px; background: var(--offwhite); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.exp-icon svg { color: var(--gold); }
+.exp-title { font-family: 'Libre Baskerville', serif; font-size: 15px; color: var(--navy); margin-bottom: 9px; }
+.exp-body { font-size: 13px; color: var(--steel); line-height: 1.72; }
+
+.philosophy { background: var(--navy); padding: 80px 40px; }
+.philosophy-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+.philosophy-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(21px, 2.8vw, 31px); color: var(--white); line-height: 1.62; margin-bottom: 22px; }
+.philosophy-quote em { color: var(--gold-lt); font-style: normal; font-weight: 600; }
+
+/* ══════════════════════════════════════════ */
+/* CONTACT PAGE                               */
+/* ══════════════════════════════════════════ */
+.contact-body { padding: 72px 40px; background: var(--offwhite); }
+.contact-body-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 460px; gap: 72px; align-items: start; }
+
+.contact-info-block { margin-bottom: 36px; }
+.contact-info-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+.contact-info-value { font-family: 'Libre Baskerville', serif; font-size: 17px; color: var(--navy); margin-bottom: 5px; }
+.contact-info-sub { font-size: 13px; color: var(--steel); line-height: 1.65; }
+.contact-rule { width: 100%; height: 1px; background: var(--midgray); margin: 28px 0; }
+
+.contact-reassure { background: var(--navy); padding: 28px 26px; border-radius: 2px; margin-top: 36px; }
+.contact-reassure-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.contact-reassure p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.78; margin-bottom: 10px; }
+.contact-reassure p:last-child { margin-bottom: 0; }
+
+.contact-form-wrap { background: var(--white); padding: 44px; box-shadow: 0 2px 28px rgba(28,42,57,0.08); }
+.form-title { font-family: 'Libre Baskerville', serif; font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+.form-sub { font-size: 13px; color: var(--steel); margin-bottom: 28px; line-height: 1.65; }
+.form-group { margin-bottom: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); margin-bottom: 7px; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; padding: 11px 15px; background: var(--offwhite);
+  border: 1px solid var(--midgray); border-radius: 2px;
+  font-family: 'Inter', sans-serif; font-size: 14px; color: var(--navy);
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,161,74,0.1); background: var(--white); }
+textarea { resize: vertical; min-height: 110px; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6773' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center;
+  padding-right: 38px; cursor: pointer;
+}
+.form-submit {
+  width: 100%; padding: 15px; background: var(--navy); color: var(--white);
+  border: none; border-radius: 2px; font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s; margin-top: 6px;
+}
+.form-submit:hover { background: var(--gold); color: var(--navy); }
+.form-success { display: none; text-align: center; padding: 48px 20px; }
+.form-success .check { width: 54px; height: 54px; background: rgba(201,161,74,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+.form-success h3 { font-size: 22px; color: var(--navy); margin-bottom: 10px; }
+.form-success p { font-size: 14px; color: var(--steel); line-height: 1.72; }
+
+/* ── ANIMATIONS ───────────────────────────── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media (max-width: 960px) {
+  .hero-inner, .intro-split-inner, .about-hero-inner, .contact-body-inner, .footer-top, .division-card { grid-template-columns: 1fr; gap: 36px; }
+  .what-grid, .expertise-grid { grid-template-columns: 1fr; }
+  .sp-grid, .service-block { grid-template-columns: 1fr; gap: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .nav-links { gap: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- NAVIGATION                                 -->
+<!-- ══════════════════════════════════════════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <svg width="32" height="37" viewBox="0 0 52 60" fill="none">
+        <path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="#1C2A39"/>
+        <path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="none" stroke="#C9A14A" stroke-width="1.5"/>
+        <path d="M18 22 Q16 20 18 18 Q22 15 26 17 Q30 15 34 18 Q36 20 34 22 Q30 25 26 23 Q22 25 18 22Z" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M18 30 Q16 28 18 26 Q22 23 26 25 Q30 23 34 26 Q36 28 34 30" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M20 38 L23 30 L26 36 L29 30 L32 38" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-primary">Sentinel Workforce Group</span>
+        <span class="nav-logo-sub">People · Strategy · Intelligence</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('advisory')" id="nav-advisory">Advisory</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- HOME PAGE                                  -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-line"></div>
+          <span>Sentinel Workforce Group</span>
+        </div>
+        <h1>Where People<br>Strategy Meets<br><em>Precision</em></h1>
+        <p class="hero-sub">Executive-level HR advisory for organizations that treat their people as a competitive advantage — not a compliance obligation.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('contact')">Schedule a Consultation</button>
+          <button class="btn-ghost" onclick="showPage('advisory')">Our Services</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Why Sentinel Workforce Group</div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">20<sup>+</sup></div>
+          <div class="hero-stat-label">Years of progressive HR leadership across industries and states</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">SPHR</div>
+          <div class="hero-stat-label">Senior Professional in Human Resources — certified since 2018</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">MBA</div>
+          <div class="hero-stat-label">Emphasis in Leadership & Ethics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        SPHR Certified
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        MBA · Leadership & Ethics
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        20+ Years HR Experience
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Multi-State Compliance
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Full Employee Lifecycle
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVISION INTRO -->
+  <div class="division-band">
+    <div class="division-band-inner">
+      <div style="margin-bottom: 40px;">
+        <div class="gold-rule"><div class="gold-rule-line"></div></div>
+        <p class="section-eyebrow">Our Practice</p>
+        <h2 class="section-title" style="max-width:560px;">HR Advisory Built for the Way Business Actually Works</h2>
+      </div>
+
+      <div class="division-card">
+        <div class="division-card-content">
+          <div class="div-tag">Sentinel HR Advisory · Division</div>
+          <h3 class="div-title">Strategic HR Consulting for Growing Organizations</h3>
+          <p class="div-body">Most growing businesses don't need a full-time HR department — they need the right expertise at the right moment. Sentinel HR Advisory delivers executive-level HR guidance that protects your business, develops your people, and scales with your organization.</p>
+          <ul class="div-features">
+            <li>HR Compliance Audits across federal and multi-state requirements</li>
+            <li>People Strategy & 90-day workforce planning engagements</li>
+            <li>Fractional HR Director — ongoing retained advisory</li>
+            <li>Hiring, onboarding, performance & employee lifecycle design</li>
+            <li>Benefits oversight — health, financial & executive programs</li>
+          </ul>
+          <button class="btn-primary" onclick="showPage('advisory')">View All Services</button>
+        </div>
+        <div class="division-card-aside">
+          <div>
+            <div class="div-aside-label">Founder Credentials</div>
+            <div class="div-aside-stat">
+              <div class="div-aside-stat-num">20<sup>+</sup></div>
+              <div class="div-aside-stat-label">Years progressive HR leadership</div>
+            </div>
+            <div class="div-aside-divider"></div>
+            <div class="div-aside-stat">
+              <div class="div-aside-stat-num">SPHR</div>
+              <div class="div-aside-stat-label">Certified since 2018</div>
+            </div>
+            <div class="div-aside-divider"></div>
+            <div class="div-aside-stat">
+              <div class="div-aside-stat-num">MBA</div>
+              <div class="div-aside-stat-label">Leadership & Ethics</div>
+            </div>
+          </div>
+          <blockquote class="div-aside-quote">"HR only works when it's communicated clearly and executed consistently."</blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO SPLIT -->
+  <div class="intro-split">
+    <div class="intro-split-inner">
+      <div>
+        <blockquote class="intro-quote-text">
+          "Managing HR requires someone who understands how <em>federal and state laws</em> are separate — but must be administered in parallel. That's not a textbook skill. That's experience."
+        </blockquote>
+        <p class="intro-attr">— Jennifer Pipes, Founder · Sentinel Workforce Group</p>
+      </div>
+      <div class="intro-right">
+        <p>Most HR challenges aren't caused by a lack of policy. They're caused by policies that can't be communicated, strategies that never move from concept to execution, and compliance gaps that go unnoticed until they become expensive.</p>
+        <p>Sentinel Workforce Group was founded to close that gap — bringing the rare combination of strategic thinking and operational execution that growing businesses need, without the overhead of a full-time hire.</p>
+        <p style="margin-top:28px;"><button class="btn-primary" onclick="showPage('about')">Meet Jennifer</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="what-section">
+    <div class="what-section-inner">
+      <div class="gold-rule"><div class="gold-rule-line"></div></div>
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">HR That Protects, Performs & Scales</h2>
+      <p class="section-lead" style="margin-bottom: 40px;">Every engagement is built around moving HR from a reactive cost center to a proactive strategic function.</p>
+    </div>
+    <div class="what-grid" style="max-width:100%;">
+      <div class="what-card">
+        <div class="what-num">01</div>
+        <div class="what-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="what-title">Compliance & Risk</div>
+        <p class="what-body">Multi-state federal and state employment law — administered in parallel with your operational reality, not around it.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-num">02</div>
+        <div class="what-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="what-title">People Strategy</div>
+        <p class="what-body">Recruiting, onboarding, development, performance, and retention — built as a system that turns your workforce into a competitive advantage.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-num">03</div>
+        <div class="what-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="what-title">Benefits & Compensation</div>
+        <p class="what-body">Executive benefits oversight and total rewards strategy that attracts top talent and scales with your business goals.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES STRIP -->
+  <div class="services-strip">
+    <div class="services-strip-inner">
+      <div class="gold-rule"><div class="gold-rule-line"></div></div>
+      <p class="section-eyebrow">Advisory Services</p>
+      <h2 class="section-title">Built Around What You Actually Need</h2>
+      <p class="section-lead">Whether you need a one-time audit, a strategic engagement, or an ongoing advisory partner — there's a service designed for where you are right now.</p>
+      <div class="sp-grid">
+        <div class="sp-card">
+          <div class="sp-tag">Compliance</div>
+          <div class="sp-title">HR Compliance Audit</div>
+          <p class="sp-body">A comprehensive review of your policies, handbooks, and practices against current federal and state requirements — with a clear remediation roadmap.</p>
+        </div>
+        <div class="sp-card">
+          <div class="sp-tag">Strategy</div>
+          <div class="sp-title">People Strategy Sessions</div>
+          <p class="sp-body">90-day workforce planning engagements that translate your people goals into actionable plans with the communication frameworks to drive adoption.</p>
+        </div>
+        <div class="sp-card">
+          <div class="sp-tag">Fractional Leadership</div>
+          <div class="sp-title">Fractional HR Director</div>
+          <p class="sp-body">Ongoing retained advisory that gives your leadership team executive HR judgment on demand — without the cost of a full-time hire.</p>
+        </div>
+        <div class="sp-card">
+          <div class="sp-tag">Talent</div>
+          <div class="sp-title">Hiring & Onboarding Design</div>
+          <p class="sp-body">Scalable recruiting and onboarding processes that protect your employer brand and set every new hire up to succeed from day one.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <button class="btn-primary" onclick="showPage('advisory')">View All Services & Pricing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <h2>Ready to Get Your HR House in Order?</h2>
+    <p>Let's talk about where you are, where you need to be, and exactly how we can bridge the gap.</p>
+    <button class="btn-dark" onclick="showPage('contact')">Schedule a Free Consultation</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <svg width="32" height="37" viewBox="0 0 52 60" fill="none">
+            <path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="rgba(201,161,74,0.1)" stroke="#C9A14A" stroke-width="1.5"/>
+            <path d="M18 22 Q16 20 18 18 Q22 15 26 17 Q30 15 34 18 Q36 20 34 22 Q30 25 26 23 Q22 25 18 22Z" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M18 30 Q16 28 18 26 Q22 23 26 25 Q30 23 34 26 Q36 28 34 30" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M20 38 L23 30 L26 36 L29 30 L32 38" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="footer-brand-name">Sentinel Workforce Group</div>
+          <div class="footer-brand-sub">People · Strategy · Intelligence</div>
+          <p class="footer-desc">Executive HR advisory for organizations that treat their people as a competitive advantage. Delivered with clarity, precision, and 20+ years of real-world experience.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('advisory')">Advisory Services</a></li>
+            <li><a onclick="showPage('about')">About Jennifer</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('advisory')">HR Compliance Audit</a></li>
+            <li><a onclick="showPage('advisory')">People Strategy Sessions</a></li>
+            <li><a onclick="showPage('advisory')">Fractional HR Director</a></li>
+            <li><a onclick="showPage('advisory')">Hiring & Onboarding Design</a></li>
+            <li><a onclick="showPage('advisory')">HR Tech Stack Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Sentinel Workforce Group LLC · All rights reserved.</p>
+        <p class="footer-division">Sentinel HR Advisory is a division of Sentinel Workforce Group LLC</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ADVISORY PAGE                              -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-advisory" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-division">
+        <svg width="14" height="16" viewBox="0 0 52 60" fill="none"><path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="none" stroke="#C9A14A" stroke-width="3"/><line x1="18" y1="18" x2="18" y2="38" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="28" x2="26" y2="28" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/><line x1="26" y1="18" x2="26" y2="38" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/><line x1="30" y1="38" x2="34" y2="20" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/><line x1="34" y1="20" x2="38" y2="38" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/><line x1="31.5" y1="31" x2="36.5" y2="31" stroke="#C9A14A" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Sentinel HR Advisory · A Division of Sentinel Workforce Group</span>
+      </div>
+      <h1>Strategic HR,<br>Built to Scale</h1>
+      <p>Every engagement is designed to move HR from a reactive function to a proactive strategic asset — with clear deliverables and measurable outcomes.</p>
+    </div>
+  </div>
+
+  <div class="services-list">
+    <div class="services-list-inner">
+
+      <div class="service-block">
+        <div>
+          <div class="service-num">01</div>
+          <div class="service-category">Compliance & Risk</div>
+          <div class="service-name">HR Compliance Audit</div>
+        </div>
+        <div>
+          <p class="service-desc">Most compliance gaps aren't discovered through intentional review — they surface during an investigation, a termination dispute, or a regulatory inquiry. The HR Compliance Audit proactively identifies your exposure before it becomes expensive. We examine your policies, handbooks, forms, and practices against current federal and multi-state requirements and deliver a prioritized remediation roadmap.</p>
+          <ul class="service-bullets">
+            <li>Full review of employee handbook, offer letters, and acknowledgment forms</li>
+            <li>Federal and applicable state law gap analysis (FMLA, ADA, FLSA, EEO, and more)</li>
+            <li>Assessment of I-9 compliance, classification practices, and leave administration</li>
+            <li>Written findings report with prioritized action items</li>
+            <li>60-minute debrief session with leadership</li>
+          </ul>
+          <div class="pricing-note"><strong>Starting at $3,500</strong> · Delivered within 2–3 weeks</div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div>
+          <div class="service-num">02</div>
+          <div class="service-category">Strategy & Planning</div>
+          <div class="service-name">People Strategy Sessions</div>
+        </div>
+        <div>
+          <p class="service-desc">The gap between a good HR strategy and one that gets adopted is communication and execution. People Strategy Sessions are structured 90-day engagements that translate your workforce goals into actionable plans — with the communication frameworks to drive leadership alignment and employee adoption.</p>
+          <ul class="service-bullets">
+            <li>Workforce planning aligned to 90-day business objectives</li>
+            <li>Communication strategy for HR initiatives and policy rollouts</li>
+            <li>Leadership coaching on delivering challenging HR conversations</li>
+            <li>Performance framework design and implementation support</li>
+            <li>Monthly progress reviews and strategy recalibration</li>
+          </ul>
+          <div class="pricing-note"><strong>$6,000–$12,000</strong> · 90-day structured engagement</div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div>
+          <div class="service-num">03</div>
+          <div class="service-category">Fractional Leadership</div>
+          <div class="service-name">Fractional HR Director</div>
+        </div>
+        <div>
+          <p class="service-desc">Not every company needs a full-time HR Director — but every company needs access to one. The Fractional HR Director retainer gives your leadership team ongoing access to executive-level HR judgment across the full employee lifecycle, without the full-time overhead.</p>
+          <ul class="service-bullets">
+            <li>Dedicated advisory hours each month, flexible based on need</li>
+            <li>On-call guidance for employee relations, discipline, and terminations</li>
+            <li>Ongoing compliance monitoring and policy maintenance</li>
+            <li>Benefits oversight — health, financial, and executive programs</li>
+            <li>Attendance at leadership or board meetings as needed</li>
+          </ul>
+          <div class="pricing-note"><strong>$2,500–$6,000/month</strong> · Minimum 3-month commitment</div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div>
+          <div class="service-num">04</div>
+          <div class="service-category">Talent Acquisition</div>
+          <div class="service-name">Hiring & Onboarding Design</div>
+        </div>
+        <div>
+          <p class="service-desc">A poor hiring process costs you the right candidate. A poor onboarding process costs you the hire you just made. We design scalable, legally sound hiring and onboarding frameworks that protect your employer brand and reduce time-to-productivity — from first contact through 90-day integration.</p>
+          <ul class="service-bullets">
+            <li>Job description audit and standardization</li>
+            <li>Interview guide and scorecard development</li>
+            <li>Offer letter and pre-boarding documentation templates</li>
+            <li>90-day onboarding roadmap with manager and employee tracks</li>
+            <li>New hire check-in and feedback process design</li>
+          </ul>
+          <div class="pricing-note"><strong>$4,000–$8,000</strong> · Project-based</div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div>
+          <div class="service-num">05</div>
+          <div class="service-category">Technology</div>
+          <div class="service-name">HR Tech Stack Review</div>
+        </div>
+        <div>
+          <p class="service-desc">Many businesses are either over-tooled, under-tooled, or paying for systems that don't talk to each other. We evaluate your current HR tech stack, identify gaps and redundancies, and recommend solutions aligned to your size, budget, and growth trajectory.</p>
+          <ul class="service-bullets">
+            <li>Audit of current HRIS, ATS, payroll, and benefits platforms</li>
+            <li>Gap analysis against your actual workflow needs</li>
+            <li>Vendor recommendations with implementation complexity ratings</li>
+            <li>ROI framework for technology investment decisions</li>
+            <li>Written findings report with prioritized recommendations</li>
+          </ul>
+          <div class="pricing-note"><strong>$1,500 flat rate</strong> · Delivered within 10 business days</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <h2>Not Sure Which Service Fits?</h2>
+    <p>Start with a free 30-minute consultation. We'll identify exactly where you are and what makes the most immediate impact.</p>
+    <button class="btn-dark" onclick="showPage('contact')">Schedule a Free Consultation</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <svg width="32" height="37" viewBox="0 0 52 60" fill="none"><path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="rgba(201,161,74,0.1)" stroke="#C9A14A" stroke-width="1.5"/><path d="M18 22 Q16 20 18 18 Q22 15 26 17 Q30 15 34 18 Q36 20 34 22 Q30 25 26 23 Q22 25 18 22Z" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M18 30 Q16 28 18 26 Q22 23 26 25 Q30 23 34 26 Q36 28 34 30" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M20 38 L23 30 L26 36 L29 30 L32 38" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="footer-brand-name">Sentinel Workforce Group</div>
+          <div class="footer-brand-sub">People · Strategy · Intelligence</div>
+          <p class="footer-desc">Executive HR advisory for organizations that treat their people as a competitive advantage — delivered with clarity and 20+ years of experience.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('advisory')">Advisory Services</a></li>
+            <li><a onclick="showPage('about')">About Jennifer</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('advisory')">HR Compliance Audit</a></li>
+            <li><a onclick="showPage('advisory')">People Strategy Sessions</a></li>
+            <li><a onclick="showPage('advisory')">Fractional HR Director</a></li>
+            <li><a onclick="showPage('advisory')">Hiring & Onboarding Design</a></li>
+            <li><a onclick="showPage('advisory')">HR Tech Stack Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Sentinel Workforce Group LLC · All rights reserved.</p>
+        <p class="footer-division">Sentinel HR Advisory is a division of Sentinel Workforce Group LLC</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- ABOUT PAGE                                 -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <div>
+        <div class="gold-rule"><div class="gold-rule-line"></div></div>
+        <p class="section-eyebrow">About</p>
+        <h1>Jennifer Pipes</h1>
+        <p class="about-founder-title">Founder · Sentinel Workforce Group</p>
+        <p>Jennifer Pipes brings more than 20 years of progressive HR leadership to every engagement — spanning executive benefits oversight, multi-state compliance, and the full employee lifecycle from recruiting through separation.</p>
+        <p>Her approach is grounded in a conviction that HR only works when it is communicated clearly and executed consistently. That means not just building the strategy — but moving it from concept to adoption, with the communication tools to drive real engagement at every level of the organization.</p>
+        <p>With an MBA emphasizing Leadership & Ethics and SPHR certification since 2018, Jennifer combines academic rigor with real-world operational fluency that most advisors can't match.</p>
+      </div>
+      <div class="cred-card">
+        <div class="cred-header">Credentials & Experience</div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">SPHR Certified</div><div class="cred-sub">Senior Professional in Human Resources · Since 2018</div></div></div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">MBA</div><div class="cred-sub">Emphasis in Leadership & Ethics</div></div></div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">20+ Years HR Leadership</div><div class="cred-sub">Progressive experience across multiple industries</div></div></div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">Multi-State Compliance</div><div class="cred-sub">Federal & state law administered in parallel</div></div></div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">Executive Benefits Oversight</div><div class="cred-sub">Health, financial & executive benefit programs</div></div></div>
+        <div class="cred-item"><div class="cred-dot"></div><div><div class="cred-title">Full Employee Lifecycle</div><div class="cred-sub">Recruiting through offboarding — end to end</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-body-inner">
+      <div class="gold-rule"><div class="gold-rule-line"></div></div>
+      <p class="section-eyebrow">Areas of Expertise</p>
+      <h2 class="section-title">Deep Experience Across the Full HR Spectrum</h2>
+      <div class="expertise-grid">
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="exp-title">Compliance & Employment Law</div><p class="exp-body">Multi-state federal and state employment law — FMLA, ADA, FLSA, EEO, and beyond — administered in parallel with operational reality.</p></div>
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div class="exp-title">Recruiting & Onboarding</div><p class="exp-body">Scalable talent acquisition and onboarding frameworks that protect your employer brand and reduce time-to-productivity for every hire.</p></div>
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="exp-title">Performance & Development</div><p class="exp-body">Performance management systems and development frameworks that drive growth and accountability at every level of your organization.</p></div>
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg></div><div class="exp-title">Benefits Oversight</div><p class="exp-body">Health, financial, and executive benefit programs — designed and administered to maximize value for employees while managing cost.</p></div>
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="exp-title">Communication & Change</div><p class="exp-body">The ability to communicate challenging topics clearly — and to move strategies from concept to action — is what drives real adoption.</p></div>
+        <div class="exp-card"><div class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></div><div class="exp-title">Employee Relations & Discipline</div><p class="exp-body">Structured approaches to employee relations, corrective action, and separation that protect the business while treating people with dignity.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="philosophy">
+    <div class="philosophy-inner">
+      <div class="gold-rule" style="justify-content:center; margin-bottom:28px;"><div class="gold-rule-line"></div></div>
+      <p class="philosophy-quote">"Good HR isn't just about having the right policies. It's about <em>communicating them clearly, administering them consistently,</em> and building the kind of workplace where people actually want to perform."</p>
+      <p style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,161,74,0.5);margin-top:20px;">Jennifer Pipes · Founder, Sentinel Workforce Group</p>
+      <div style="margin-top:36px;"><button class="btn-primary" onclick="showPage('contact')">Work With Jennifer</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <svg width="32" height="37" viewBox="0 0 52 60" fill="none"><path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="rgba(201,161,74,0.1)" stroke="#C9A14A" stroke-width="1.5"/><path d="M18 22 Q16 20 18 18 Q22 15 26 17 Q30 15 34 18 Q36 20 34 22 Q30 25 26 23 Q22 25 18 22Z" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M18 30 Q16 28 18 26 Q22 23 26 25 Q30 23 34 26 Q36 28 34 30" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M20 38 L23 30 L26 36 L29 30 L32 38" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="footer-brand-name">Sentinel Workforce Group</div>
+          <div class="footer-brand-sub">People · Strategy · Intelligence</div>
+          <p class="footer-desc">Executive HR advisory for organizations that treat their people as a competitive advantage — delivered with clarity and 20+ years of experience.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('advisory')">Advisory Services</a></li>
+            <li><a onclick="showPage('about')">About Jennifer</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('advisory')">HR Compliance Audit</a></li>
+            <li><a onclick="showPage('advisory')">People Strategy Sessions</a></li>
+            <li><a onclick="showPage('advisory')">Fractional HR Director</a></li>
+            <li><a onclick="showPage('advisory')">Hiring & Onboarding Design</a></li>
+            <li><a onclick="showPage('advisory')">HR Tech Stack Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Sentinel Workforce Group LLC · All rights reserved.</p>
+        <p class="footer-division">Sentinel HR Advisory is a division of Sentinel Workforce Group LLC</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- CONTACT PAGE                               -->
+<!-- ══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="gold-rule"><div class="gold-rule-line"></div></div>
+      <p class="section-eyebrow">Contact</p>
+      <h1>Let's Talk About<br>Your HR Needs</h1>
+      <p>Every engagement starts with a conversation. Tell us where you are — we'll tell you exactly how we can help and whether we're the right fit.</p>
+    </div>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-body-inner">
+      <div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Free Consultation</div>
+          <div class="contact-info-value">30-Minute Discovery Call</div>
+          <div class="contact-info-sub">No obligation. We'll identify your biggest HR priorities and walk through which services would make the most immediate impact.</div>
+        </div>
+        <div class="contact-rule"></div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Response Time</div>
+          <div class="contact-info-value">Within 1 Business Day</div>
+          <div class="contact-info-sub">All inquiries receive a personal response from Jennifer — not a team member, not an automated system.</div>
+        </div>
+        <div class="contact-rule"></div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Service Area</div>
+          <div class="contact-info-value">Serving Clients Nationwide</div>
+          <div class="contact-info-sub">Remote and on-site engagements available. Multi-state HR expertise means we work wherever your business operates.</div>
+        </div>
+        <div class="contact-reassure">
+          <div class="contact-reassure-label">What Happens Next</div>
+          <p>Jennifer reviews every inquiry personally and responds within one business day to schedule your complimentary 30-minute discovery call.</p>
+          <p>If there's a fit, we'll outline next steps and a proposed engagement approach. If there isn't, we'll point you in the right direction. Either way, you'll leave the call with clarity.</p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div id="contactFormContainer">
+          <div class="form-title">Get in Touch</div>
+          <p class="form-sub">Fill out the form below and Jennifer will personally respond within one business day.</p>
+          <div class="form-row">
+            <div class="form-group"><label for="firstName">First Name</label><input type="text" id="firstName" placeholder="Jane"></div>
+            <div class="form-group"><label for="lastName">Last Name</label><input type="text" id="lastName" placeholder="Smith"></div>
+          </div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="jane@company.com"></div>
+          <div class="form-group"><label for="company">Company Name</label><input type="text" id="company" placeholder="Acme Corp"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companySize">Company Size</label>
+              <select id="companySize"><option value="">Select...</option><option>1–25 employees</option><option>26–100 employees</option><option>101–250 employees</option><option>251–500 employees</option><option>500+ employees</option></select>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interest</label>
+              <select id="service"><option value="">Select...</option><option>HR Compliance Audit</option><option>People Strategy Sessions</option><option>Fractional HR Director</option><option>Hiring & Onboarding Design</option><option>HR Tech Stack Review</option><option>Not sure yet</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label for="message">What's Your Biggest HR Challenge Right Now?</label><textarea id="message" placeholder="Tell us a bit about your situation — every message is read carefully..."></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Message Received</h3>
+          <p>Thank you for reaching out. Jennifer will review your message personally and respond within one business day to schedule your discovery call.</p>
+          <p style="margin-top:10px;font-size:12px;color:var(--steel);">— Sentinel Workforce Group</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <svg width="32" height="37" viewBox="0 0 52 60" fill="none"><path d="M26 2L4 12V30C4 43 14 54.5 26 58C38 54.5 48 43 48 30V12L26 2Z" fill="rgba(201,161,74,0.1)" stroke="#C9A14A" stroke-width="1.5"/><path d="M18 22 Q16 20 18 18 Q22 15 26 17 Q30 15 34 18 Q36 20 34 22 Q30 25 26 23 Q22 25 18 22Z" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M18 30 Q16 28 18 26 Q22 23 26 25 Q30 23 34 26 Q36 28 34 30" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round"/><path d="M20 38 L23 30 L26 36 L29 30 L32 38" fill="none" stroke="#C9A14A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="footer-brand-name">Sentinel Workforce Group</div>
+          <div class="footer-brand-sub">People · Strategy · Intelligence</div>
+          <p class="footer-desc">Executive HR advisory for organizations that treat their people as a competitive advantage — delivered with clarity and 20+ years of experience.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('advisory')">Advisory Services</a></li>
+            <li><a onclick="showPage('about')">About Jennifer</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a onclick="showPage('advisory')">HR Compliance Audit</a></li>
+            <li><a onclick="showPage('advisory')">People Strategy Sessions</a></li>
+            <li><a onclick="showPage('advisory')">Fractional HR Director</a></li>
+            <li><a onclick="showPage('advisory')">Hiring & Onboarding Design</a></li>
+            <li><a onclick="showPage('advisory')">HR Tech Stack Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Sentinel Workforce Group LLC · All rights reserved.</p>
+        <p class="footer-division">Sentinel HR Advisory is a division of Sentinel Workforce Group LLC</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const el = document.getElementById('nav-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function submitForm() {
+  const first = document.getElementById('firstName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!first || !email) { alert('Please enter your name and email address.'); return; }
+  document.getElementById('contactFormContainer').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+</script>
+</body>
+</html>
